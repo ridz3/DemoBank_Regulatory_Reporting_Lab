@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DemoBank | Reporting Lab</title><link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script></head>
+<body>
+<header class="top"><div class="brand"><span class="brandmark">D</span><div><strong>DemoBank</strong><small>Regulatory reporting lab</small></div></div><span class="env">● Local simulation</span></header>
+<main>
+  <div class="pagehead"><div><p class="eyebrow">REGULATORY OPERATIONS</p><h1>Banking returns</h1><p>Generate, review and submit illustrative month-end reports.</p></div><button id="run" class="primary">Run data pipeline</button></div>
+  <div id="notice" role="status" aria-live="polite" class="notice">Run the pipeline to process the synthetic data.</div>
+  <section class="panel pipeline" aria-label="Architecture stages">
+    <div><span>01 · SOURCE</span><strong>Account CSV</strong><small>Core banking data</small></div>
+    <div><span>02 · ORCHESTRATE</span><strong>Airflow</strong><small>Validate &amp; schedule</small></div>
+    <div><span>03 · COMPUTE</span><strong>Analytics</strong><small>OFSAA-style metrics</small></div>
+    <div><span>04 · REVIEW</span><strong>Dashboard</strong><small>OAS-style reporting</small></div>
+    <div><span>05 · SUBMIT</span><strong>Mock CIMS</strong><small>Local acknowledgement</small></div>
+  </section>
+  <section id="empty" class="panel empty"><h2>No reports generated</h2><p>Click Run data pipeline or trigger the included Airflow DAG. The local button runs the same code without an Airflow scheduler.</p></section>
+  <div id="report-area" hidden>
+    <div class="selection"><div><label for="report-select">Reporting period / revision</label><select id="report-select"></select></div><span id="report-state" class="status"></span></div>
+    <section class="kpis" aria-label="Banking metrics">
+      <article class="panel kpi"><span>Total deposits</span><strong id="deposits"></strong><small>Outstanding deposit balances</small></article>
+      <article class="panel kpi"><span>Total advances</span><strong id="loans"></strong><small>Outstanding loan balances</small></article>
+      <article class="panel kpi"><span>Gross NPA proxy</span><strong id="npa"></strong><small id="npa-amt"></small></article>
+      <article class="panel kpi"><span>Credit–deposit ratio</span><strong id="cd"></strong><small>Loans ÷ deposits</small></article>
+    </section>
+    <div class="layout">
+      <section class="panel chart"><div class="section-title"><h2>Branch exposure</h2><span>₹ crore</span></div><div class="legend"><span><i class="deposit"></i>Deposits</span><span><i class="loan"></i>Loans</span></div><div id="chart"></div></section>
+      <section class="panel workflow"><h2>Return workflow</h2><p id="report-id" class="mono"></p><div class="steps" id="steps"></div>
+        <p id="ack" class="ack" hidden></p>
+        <div class="actions"><button id="approve" class="secondary">Approve return</button><button id="submit" class="primary">Mock submit</button></div>
+        <a id="download" class="download">Download sample return (JSON)</a><p class="small">No report is sent to RBI.</p>
+      </section>
+    </div>
+    <section class="panel table-panel"><div class="section-title"><h2>Branch reconciliation</h2><span id="accounts"></span></div><div class="table-scroll"><table><thead><tr><th>Branch</th><th>Accounts</th><th>Deposits (₹ cr)</th><th>Loans (₹ cr)</th><th>NPA proxy (₹ cr)</th><th>GNPA proxy</th></tr></thead><tbody id="branch-body"></tbody></table></div></section>
+    <section class="panel"><div class="section-title"><h2>Audit trail</h2><span>Local events</span></div><div id="audit" class="audit"></div></section>
+  </div>
+  <footer>Learning data only · Not an official RBI return · <a href="/docs">REST API documentation</a></footer>
+</main></body></html>

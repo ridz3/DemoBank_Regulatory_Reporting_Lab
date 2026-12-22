@@ -1,0 +1,81 @@
+{
+  "notice": "ILLUSTRATIVE ONLY \u2014 NOT AN OFFICIAL RBI RETURN",
+  "report_id": "DEMO-2026-11-30-923e7e49cda7",
+  "report_date": "2026-11-30",
+  "source_sha256": "923e7e49cda71eee077d1ae8b80c9712847ba6bb11aec1ce26c1c62aae31dc4e",
+  "return_type": "DEMO_MONTHLY_BANKING",
+  "currency": "INR",
+  "bank": "DemoBank (fictional)",
+  "metrics": {
+    "account_count": 180,
+    "deposits_inr": 203770000,
+    "loans_inr": 283910000,
+    "npa_inr": 27860000,
+    "gnpa_pct": 9.81,
+    "credit_deposit_pct": 139.33
+  },
+  "branches": [
+    {
+      "branch_id": "BR01",
+      "branch_city": "Mumbai",
+      "account_count": 30,
+      "deposits_inr": 36695000,
+      "loans_inr": 46630000,
+      "npa_inr": 2140000,
+      "gnpa_pct": 4.59,
+      "credit_deposit_pct": 127.07
+    },
+    {
+      "branch_id": "BR02",
+      "branch_city": "Delhi",
+      "account_count": 30,
+      "deposits_inr": 34670000,
+      "loans_inr": 51400000,
+      "npa_inr": 2690000,
+      "gnpa_pct": 5.23,
+      "credit_deposit_pct": 148.25
+    },
+    {
+      "branch_id": "BR03",
+      "branch_city": "Bengaluru",
+      "account_count": 30,
+      "deposits_inr": 37250000,
+      "loans_inr": 62590000,
+      "npa_inr": 4520000,
+      "gnpa_pct": 7.22,
+      "credit_deposit_pct": 168.03
+    },
+    {
+      "branch_id": "BR04",
+      "branch_city": "Jaipur",
+      "account_count": 30,
+      "deposits_inr": 28255000,
+      "loans_inr": 37390000,
+      "npa_inr": 1250000,
+      "gnpa_pct": 3.34,
+      "credit_deposit_pct": 132.33
+    },
+    {
+      "branch_id": "BR05",
+      "branch_city": "Pune",
+      "account_count": 30,
+      "deposits_inr": 30560000,
+      "loans_inr": 40890000,
+      "npa_inr": 6630000,
+      "gnpa_pct": 16.21,
+      "credit_deposit_pct": 133.8
+    },
+    {
+      "branch_id": "BR06",
+      "branch_city": "Chennai",
+      "account_count": 30,
+      "deposits_inr": 36340000,
+      "loans_inr": 45010000,
+      "npa_inr": 10630000,
+      "gnpa_pct": 23.62,
+      "credit_deposit_pct": 123.86
+    }
+  ],
+  "status": "DRAFT",
+  "acknowledgement": null
+}
